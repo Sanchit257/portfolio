@@ -12,10 +12,6 @@ export function Hero() {
       <OperatorCard />
 
       <div className="hero-content">
-        <p className="hero-eyebrow hero-a" style={{ "--i": 0 } as React.CSSProperties}>
-          <i aria-hidden /> Operator / Callsign White Hat
-        </p>
-
         <h1 className="hero-name">
           <span className="hero-a-name" style={{ "--i": 1 } as React.CSSProperties}>
             Sanchit
