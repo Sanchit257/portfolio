@@ -28,7 +28,6 @@ import { startIntroAudio, type IntroAudio } from "./introAudio";
 const KEEP = "[data-intro-keep]";
 const PASS_KEYS = new Set(["m", "tab", "shift", "control", "alt", "meta", "capslock"]);
 const GYRO = ["X", "Y", "Z"] as const;
-const LOG = ["LINK ........ OK", "OPTICS ...... OK", "BIOMETRICS .. 72 BPM", "COMMS ....... ENCRYPTED"];
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const pad = (n: number) => String(Math.floor(n)).padStart(2, "0");
@@ -272,18 +271,11 @@ export function Intro() {
             <b data-timer>00:00:00</b>
           </div>
 
-          <ol className="ih-log">
-            {LOG.map((line) => (
-              <li key={line}>&gt; {line}</li>
-            ))}
-            <li>&gt; EXFIL ....... READY</li>
-          </ol>
-
           <div className="ih-id">
             <p className="ih-name" data-text="SANCHIT KAUSHIK" data-glitch="off">
               SANCHIT KAUSHIK
             </p>
-            <p className="ih-sub">CALLSIGN WHITE HAT · CYPRESS, CA · 33.82°N / 118.04°W</p>
+            <p className="ih-sub">CYPRESS, CA · 33.82°N / 118.04°W</p>
           </div>
 
           <div className="ih-stab">

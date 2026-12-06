@@ -7,8 +7,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { RANKS, RESUME_URL, SECTIONS } from "@/lib/content";
+import { RESUME_URL, SECTIONS } from "@/lib/content";
 import { playSfx, sfxEnabled, subscribeSfx, toggleSfx } from "@/lib/sfx";
 
 const PX_PER_DEG = 5;
@@ -25,7 +24,6 @@ function isTyping(target: EventTarget | null) {
 export function Hud() {
   const [active, setActive] = useState(0);
   const [visited, setVisited] = useState(0);
-  const [toast, setToast] = useState<{ key: number; label: string; rank: string } | null>(null);
   const [nvg, setNvg] = useState(false);
   const sound = useSyncExternalStore(subscribeSfx, sfxEnabled, () => false);
 
@@ -38,7 +36,7 @@ export function Hud() {
   const pause = useRef<HTMLDialogElement>(null);
   const seen = useRef(new Set<number>([0]));
 
-  // One rAF-throttled scroll pass drives the compass, radar, ammo and XP bar.
+  // One rAF-throttled scroll pass drives the compass, radar, and ammo.
   useEffect(() => {
     const root = document.documentElement;
     const rail = document.getElementById("rail");
@@ -82,14 +80,7 @@ export function Hud() {
         setActive(idx);
         if (!seen.current.has(idx)) {
           seen.current.add(idx);
-          const count = seen.current.size - 1;
-          setVisited(count);
-          setToast({
-            key: idx,
-            label: SECTIONS[idx].code,
-            rank: RANKS[Math.min(count, RANKS.length - 1)],
-          });
-          playSfx("xp");
+          setVisited(seen.current.size - 1);
         }
       }
     };
@@ -107,12 +98,6 @@ export function Hud() {
       window.removeEventListener("resize", request);
     };
   }, []);
-
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2100);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
 
   const toggleNvg = useCallback(() => {
     setNvg((on) => {
@@ -256,33 +241,6 @@ export function Hud() {
         <button type="button" className="ammo-reload" onClick={reload}>
           <kbd>R</kbd> Reload to top
         </button>
-      </div>
-
-      <div className="xpbar" aria-hidden>
-        <div className="xpbar-fill" />
-        <p>
-          <b>{RANKS[Math.min(visited, RANKS.length - 1)]}</b>
-          <span>{visited * 100} XP</span>
-        </p>
-      </div>
-
-      <div className="toast-slot" aria-hidden>
-        <AnimatePresence>
-          {toast && (
-            <motion.div
-              key={toast.key}
-              className="xp-toast"
-              initial={{ opacity: 0, scale: 1.7, filter: "blur(6px)" }}
-              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-            >
-              <strong>+100 XP</strong>
-              <span>{toast.label} discovered</span>
-              <small>Rank up: {toast.rank}</small>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       <dialog ref={pause} className="pause" aria-label="Site menu">

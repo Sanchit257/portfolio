@@ -17,17 +17,6 @@ export const SECTIONS = [
   { id: "contact", code: "COMMS", plain: "Contact", intel: "Open a secure channel." },
 ] as const;
 
-export const RANKS = [
-  "RECRUIT",
-  "PRIVATE",
-  "CORPORAL",
-  "SERGEANT",
-  "LIEUTENANT",
-  "CAPTAIN",
-  "MAJOR",
-  "COMMANDER",
-];
-
 /** Bullets match the resume. `x` and `y` place each pin on the tactical map, in percent. */
 export const HOME_LAB = {
   title: "Home Lab",
@@ -139,34 +128,6 @@ export const CAMPAIGN = [
     tags: ["SCADA", "n8n", "Azure", "Splunk"],
   },
   {
-    title: "Information Technology Intern",
-    org: "Blackmore Partners",
-    place: "Remote",
-    period: "Aug. 2026 – Present",
-    active: true,
-    link: undefined,
-    objectives: [
-      "Re-engaged 4,000+ executive contacts by managing automated outreach workflows to improve engagement",
-      "Enabled self-service support for 100+ employees/partners by building a RAG pipeline based on corporate CRM",
-      "Restored email functionality & unblocked accounts for affected users by resolving high-severity MS 365 alerts",
-    ],
-    tags: ["Automation", "RAG", "CRM", "MS 365"],
-  },
-  {
-    title: "IT and Cybersecurity Consultant",
-    org: "EZ IT Consulting",
-    place: "Cypress, CA",
-    period: "July 2026 – Present",
-    active: true,
-    link: { href: CONSULTING_URL, label: "Free IT consulting service — ez-it-consulting.vercel.app" },
-    objectives: [
-      "Resolved technical issues for 10+ clients by gathering information and narrowing down root causes",
-      "Upgraded client security by auditing for outdated OS versions & reconfiguring admin Wi-Fi credentials",
-      "Helped set up & move around desks, home office equipment, PCs, monitors, & printers for clients",
-    ],
-    tags: ["IT Support", "Security"],
-  },
-  {
     title: "Application Security Engineer",
     org: "Association for Computing Machinery",
     place: "Long Beach, CA",
@@ -179,6 +140,34 @@ export const CAMPAIGN = [
       "Secured container infra with Docker Scout while drafting code patches for OWASP Top 10 vulnerabilities",
     ],
     tags: ["OWASP ZAP", "Burp Suite", "Docker Scout"],
+  },
+  {
+    title: "Information Technology Intern",
+    org: "Blackmore Partners",
+    place: "Remote",
+    period: "Aug. 2026 – Nov. 2026",
+    active: false,
+    link: undefined,
+    objectives: [
+      "Re-engaged 4,000+ executive contacts by managing automated outreach workflows to improve engagement",
+      "Enabled self-service support for 100+ employees/partners by building a RAG pipeline based on corporate CRM",
+      "Restored email functionality & unblocked accounts for affected users by resolving high-severity MS 365 alerts",
+    ],
+    tags: ["Automation", "RAG", "CRM", "MS 365"],
+  },
+  {
+    title: "IT and Cybersecurity Consultant",
+    org: "EZ IT Consulting",
+    place: "Cypress, CA",
+    period: "July 2026 – Nov. 2026",
+    active: false,
+    link: { href: CONSULTING_URL, label: "Free IT consulting service — ez-it-consulting.vercel.app" },
+    objectives: [
+      "Resolved technical issues for 10+ clients by gathering information and narrowing down root causes",
+      "Upgraded client security by auditing for outdated OS versions & reconfiguring admin Wi-Fi credentials",
+      "Helped set up & move around desks, home office equipment, PCs, monitors, & printers for clients",
+    ],
+    tags: ["IT Support", "Security"],
   },
   {
     title: "Full Stack Developer",
@@ -197,6 +186,14 @@ export const CAMPAIGN = [
 ];
 
 export const CERTS = [
+  {
+    title: "CompTIA Security+",
+    issuer: "(SY0-701)",
+    earned: true,
+    image: "/comptia-security-plus.jpg",
+    certificateUrl: "/CompTIA-Security-Plus-Certificate.pdf",
+    certificateName: "CompTIA-Security-Plus-Certificate.pdf",
+  },
   {
     title: "CompTIA Network+",
     issuer: "(N10-009)",
@@ -239,5 +236,5 @@ export const SCOREBOARD = [
   { label: "Certs earned", value: String(CERTS.filter((c) => c.earned).length) },
   { label: "Certs in progress", value: String(CERTS.filter((c) => !c.earned).length) },
   { label: "Side ops", value: String(SIDE_OPS.length) },
-  { label: "GPA", value: "3.5" },
+  { label: "GPA", value: "3.4" },
 ];

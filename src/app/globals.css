@@ -352,24 +352,6 @@
     color: var(--tracer);
     text-shadow: 0 0 12px rgb(255 106 19 / 0.6);
   }
-  .ih-log {
-    position: absolute;
-    top: clamp(3.5rem, 10vmin, 6rem);
-    left: clamp(1.25rem, 5vw, 4rem);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: clamp(0.7rem, 1.1vw, 0.85rem);
-    line-height: 1.7;
-    color: var(--green);
-  }
-  .ih-log li {
-    visibility: hidden;
-    white-space: nowrap;
-  }
-  .ih-log li:last-child {
-    color: var(--tracer);
-  }
   .ih-id {
     position: absolute;
     left: clamp(1.25rem, 5vw, 4rem);
@@ -570,16 +552,11 @@
   }
 
   /* Phones get the lighter HUD from the storyboard's mobile cut. */
-  .intro-layer[data-variant="mobile"] .ih-log li:nth-child(2),
-  .intro-layer[data-variant="mobile"] .ih-log li:nth-child(3),
   .intro-layer[data-variant="mobile"] .ih-stab,
   .intro-layer[data-variant="mobile"] .ih-rpm {
     display: none;
   }
   @media (max-width: 768px) {
-    .ih-log {
-      top: 5.5rem;
-    }
     .ih-id {
       bottom: 6.5rem;
     }
@@ -595,7 +572,6 @@
 
   /* Reduced motion, Save-Data or a failed video: a still with the HUD text. */
   html.intro-still .intro-hud,
-  html.intro-still .ih-log li,
   html.intro-still .ih-id {
     visibility: visible;
   }
@@ -856,15 +832,13 @@
     color: var(--tracer);
   }
   .radar,
-  .ammo,
-  .xpbar p {
+  .ammo {
     opacity: 0;
     transition: opacity 0.35s;
     pointer-events: none;
   }
   .hud[data-past="true"] .radar,
-  .hud[data-past="true"] .ammo,
-  .hud[data-past="true"] .xpbar p {
+  .hud[data-past="true"] .ammo {
     opacity: 1;
   }
   .hud[data-past="true"] .radar,
@@ -955,74 +929,6 @@
   .hud[data-empty="true"] .ammo-reload {
     display: block;
   }
-  .xpbar {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 45;
-    height: 3px;
-    background: rgb(232 228 212 / 0.1);
-    pointer-events: none;
-  }
-  .xpbar-fill {
-    height: 100%;
-    transform-origin: left;
-    transform: scaleX(var(--scroll, 0));
-    background: var(--tracer);
-    box-shadow: 0 0 10px var(--tracer);
-  }
-  .xpbar p {
-    position: absolute;
-    left: 50%;
-    bottom: 7px;
-    translate: -50% 0;
-    display: flex;
-    gap: 0.6rem;
-    padding: 0.05rem 0.5rem;
-    background: rgb(11 13 10 / 0.96);
-    font-family: var(--hud);
-    font-size: 0.66rem;
-    white-space: nowrap;
-    color: var(--dim);
-  }
-  .xpbar b {
-    font-weight: 400;
-    color: var(--bone);
-  }
-  .toast-slot {
-    position: fixed;
-    top: 16vh;
-    left: 50%;
-    translate: -50% 0;
-    z-index: 60;
-    pointer-events: none;
-  }
-  .xp-toast {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    white-space: nowrap;
-    text-shadow: 0 2px 10px rgb(0 0 0 / 0.9);
-  }
-  .xp-toast strong {
-    font-family: var(--display);
-    font-weight: 900;
-    font-size: clamp(2.4rem, 5vw, 3.6rem);
-    line-height: 1;
-    color: var(--tracer);
-  }
-  .xp-toast span {
-    font-family: var(--hud);
-    font-size: 0.9rem;
-    text-transform: uppercase;
-  }
-  .xp-toast small {
-    font-family: var(--hud);
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    color: var(--green);
-  }
-
   /* Pause menu */
   .pause {
     position: fixed;
@@ -1554,24 +1460,6 @@
   }
   .shead[data-align="right"] {
     text-align: right;
-  }
-  .shead-kicker {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.4rem;
-    font-family: var(--hud);
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    color: var(--tracer);
-  }
-  .shead-kicker i {
-    width: 2.5rem;
-    height: 1px;
-    background: currentColor;
-  }
-  .shead[data-align="right"] .shead-kicker {
-    justify-content: flex-end;
   }
   .shead-title {
     position: relative;
@@ -3077,10 +2965,6 @@
     .shead-title,
     .section-medals .shead-title {
       font-size: min(9vh, 4.75rem);
-    }
-    .shead-kicker {
-      font-size: 0.82rem;
-      margin-bottom: 0.2rem;
     }
     .folder {
       padding-top: 1.6rem;

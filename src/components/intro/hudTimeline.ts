@@ -27,12 +27,6 @@ export function buildHudTimeline(root: HTMLElement, cues: Cues) {
   tl.from(q(".ih-tick"), { autoAlpha: 0, duration: 0.05, stagger: 0.05 }, P + 0.45);
   tl.from(q(".ih-dot"), { scale: 0, transformOrigin: "50% 50%", duration: 0.25 }, P + 0.7);
   tl.from(q(".ih-timer"), { autoAlpha: 0, y: -8, duration: 0.3 }, P + 0.1);
-  q(".ih-log li").forEach((li, i) => {
-    const t = i < 4 ? P + 0.2 + i * 0.25 : cues.lock + 0.1;
-    tl.set(li, { autoAlpha: 1 }, t);
-    tl.fromTo(li, { clipPath: "inset(0 100% 0 0)" },
-      { clipPath: "inset(0 0% 0 0)", duration: 0.22, ease: "steps(14)" }, t);
-  });
 
   // Beat 2: identity. The name glitches in, then locks.
   tl.set(q(".ih-id"), { autoAlpha: 1 }, cues.name);

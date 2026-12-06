@@ -6,7 +6,7 @@ export function SideOps() {
   return (
     <section id="activities" className="section section-sideops">
       <div className="wrap">
-        <SectionHead num="06" code="SIDE OPS" plain="Extra-curricular activities" align="right" />
+        <SectionHead num="06" code="SIDE OPS" plain="Activities" align="right" />
 
         <div className="tags-rack">
           {SIDE_OPS.map((op, n) => (

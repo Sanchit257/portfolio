@@ -53,20 +53,15 @@ export function Dossier() {
                 />
                 <p>S. Kaushik</p>
               </div>
-              <div className="file-patch">
-                <Image src="/cyber-avatar.png" alt="" width={1024} height={682} />
-                <span>Unit patch: White Hat</span>
-              </div>
             </div>
 
             <div className="file-body">
               <dl className="file-fields">
                 <Field label="Name">Sanchit Kaushik</Field>
-                <Field label="Callsign">White Hat</Field>
                 <Field label="Assignment">{ROLE_LINE}</Field>
                 <Field label="Location">Cypress, CA, United States of America</Field>
                 <Field label="Education">BS Computer Science, CSULB</Field>
-                <Field label="Record">GPA: 3.5 | Since 2024</Field>
+                <Field label="Record">GPA: 3.4 | Since 2024</Field>
               </dl>
 
               <h3 className="file-h">Summary of service</h3>
