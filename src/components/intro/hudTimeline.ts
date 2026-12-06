@@ -34,18 +34,13 @@ export function buildHudTimeline(root: HTMLElement, cues: Cues) {
   tl.set(q(".ih-name"), { attr: { "data-glitch": "off" } }, cues.name + 0.8);
   tl.set(q(".ih-name"), { attr: { "data-glitch": "on" } }, cues.name + 1.2);
   tl.set(q(".ih-name"), { attr: { "data-glitch": "off" } }, cues.name + 1.3);
-  tl.fromTo(q(".ih-sub"), { clipPath: "inset(0 100% 0 0)" },
-    { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "steps(30)" }, cues.name + 0.5);
-  tl.from(q(".ih-stab"), { autoAlpha: 0, x: 24, duration: 0.4 }, cues.name + 0.2);
 
   // Beat 3: the door opens and the reticle locks on.
   tl.to(q(".ih-reticle"), { scale: 0.62, duration: 0.5, ease: "power2.inOut" }, cues.lock - 0.5);
-  tl.set(q(".ih-stab"), { attr: { "data-locked": "true" } }, cues.lock);
   tl.set(q(".ih-reticle"), { attr: { "data-locked": "true" } }, cues.lock);
 
   // Beat 4: rotor spin-up.
   tl.set(q(".ih-timer"), { attr: { "data-hot": "true" } }, cues.rotor);
-  tl.from(q(".ih-rpm"), { autoAlpha: 0, y: 12, duration: 0.3 }, cues.rotor);
   tl.to(q(".ih-reticle"), { scale: 1.15, autoAlpha: 0.4, duration: cues.flash - cues.rotor,
     ease: "power1.in" }, cues.rotor);
   const deployAt = Math.max(cues.rotor + 0.2, cues.flash - 0.8);

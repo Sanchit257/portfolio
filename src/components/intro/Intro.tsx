@@ -27,9 +27,6 @@ import { startIntroAudio, type IntroAudio } from "./introAudio";
 
 const KEEP = "[data-intro-keep]";
 const PASS_KEYS = new Set(["m", "tab", "shift", "control", "alt", "meta", "capslock"]);
-const GYRO = ["X", "Y", "Z"] as const;
-
-const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const pad = (n: number) => String(Math.floor(n)).padStart(2, "0");
 const missionClock = (s: number) =>
   `${pad(s / 60)}:${pad(s % 60)}:${pad((s % 1) * 100)}`;
@@ -69,10 +66,6 @@ export function Intro() {
 
     const $ = <T extends HTMLElement>(sel: string) => el.querySelector<T>(sel);
     const timerEl = $("[data-timer]");
-    const rangeEl = $("[data-range]");
-    const rpmEl = $("[data-rpm]");
-    const rpmBar = $(".ih-rpm i");
-    const gyroEls = GYRO.map((axis) => $(`[data-gyro="${axis}"]`));
 
     let still = root.classList.contains("intro-still");
     let done = false;
@@ -90,15 +83,6 @@ export function Intro() {
 
     const readouts = (t: number) => {
       if (timerEl) timerEl.textContent = missionClock(Math.max(0, t - PREROLL - 0.1));
-      const settle = 1 - clamp((t - cues.name) / (cues.lock - cues.name));
-      gyroEls.forEach((g, i) => {
-        if (g) g.textContent = (3.2 * settle * Math.sin(t * (11 + i * 4) + i * 2)).toFixed(2);
-      });
-      const approach = clamp((t - cues.name) / (cues.lock - cues.name));
-      if (rangeEl) rangeEl.textContent = String(Math.round(142 - 134 * (1 - (1 - approach) ** 2)));
-      const rpm = clamp((t - cues.rotor) / (cues.flash - cues.rotor));
-      if (rpmEl) rpmEl.textContent = `${Math.round(rpm * 100)}%`;
-      rpmBar?.style.setProperty("--rpm", rpm.toFixed(3));
     };
 
     const stopAudio = () => {
@@ -275,31 +259,6 @@ export function Intro() {
             <p className="ih-name" data-text="SANCHIT KAUSHIK" data-glitch="off">
               SANCHIT KAUSHIK
             </p>
-            <p className="ih-sub">CYPRESS, CA · 33.82°N / 118.04°W</p>
-          </div>
-
-          <div className="ih-stab">
-            <p className="ih-stab-label">
-              <span className="ih-stab-a">Stabilizing</span>
-              <span className="ih-stab-b">Locked</span>
-            </p>
-            <dl>
-              {GYRO.map((axis) => (
-                <div key={axis}>
-                  <dt>{axis}</dt>
-                  <dd data-gyro={axis}>0.00</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="ih-range">
-              RNG <b data-range>142</b>m
-            </p>
-          </div>
-
-          <div className="ih-rpm">
-            <span>Rotor</span>
-            <i />
-            <em data-rpm>0%</em>
           </div>
 
           <p className="ih-deploy">Deploying</p>

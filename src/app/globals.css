@@ -400,94 +400,6 @@
     50% { clip-path: inset(5% 0 75% 0); translate: -5px 0; }
     100% { clip-path: inset(40% 0 35% 0); translate: 4px 0; }
   }
-  .ih-sub {
-    margin-top: 0.6rem;
-    font-size: clamp(0.68rem, 1.2vw, 0.9rem);
-    letter-spacing: 0.14em;
-    color: var(--dim);
-  }
-  .ih-stab {
-    position: absolute;
-    right: clamp(1.25rem, 5vw, 4rem);
-    top: 50%;
-    translate: 0 -50%;
-    font-size: 0.78rem;
-    text-align: right;
-    color: var(--dim);
-  }
-  .ih-stab-label {
-    margin-bottom: 0.5rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--tracer);
-    animation: blink 0.7s steps(2) infinite;
-  }
-  .ih-stab-b {
-    display: none;
-  }
-  .ih-stab[data-locked="true"] .ih-stab-label {
-    color: var(--green);
-    animation: none;
-  }
-  .ih-stab[data-locked="true"] .ih-stab-a {
-    display: none;
-  }
-  .ih-stab[data-locked="true"] .ih-stab-b {
-    display: inline;
-  }
-  .ih-stab dl {
-    margin: 0;
-  }
-  .ih-stab dl div {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.6rem;
-  }
-  .ih-stab dd {
-    min-width: 3.6em;
-    margin: 0;
-    color: var(--bone);
-    font-variant-numeric: tabular-nums;
-  }
-  .ih-range {
-    margin-top: 0.5rem;
-  }
-  .ih-range b {
-    font-weight: 400;
-    color: var(--bone);
-  }
-  .ih-rpm {
-    position: absolute;
-    right: clamp(1.25rem, 5vw, 4rem);
-    bottom: clamp(5.5rem, 15vh, 8.5rem);
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--dim);
-  }
-  .ih-rpm i {
-    --rpm: 0;
-    position: relative;
-    width: clamp(90px, 14vw, 180px);
-    height: 6px;
-    border: 1px solid var(--line);
-  }
-  .ih-rpm i::after {
-    content: "";
-    position: absolute;
-    inset: 1px;
-    transform-origin: left;
-    scale: var(--rpm) 1;
-    background: var(--tracer);
-  }
-  .ih-rpm em {
-    min-width: 4ch;
-    font-style: normal;
-    color: var(--bone);
-  }
   .ih-deploy {
     position: absolute;
     left: 50%;
@@ -551,11 +463,6 @@
     color: var(--tracer);
   }
 
-  /* Phones get the lighter HUD from the storyboard's mobile cut. */
-  .intro-layer[data-variant="mobile"] .ih-stab,
-  .intro-layer[data-variant="mobile"] .ih-rpm {
-    display: none;
-  }
   @media (max-width: 768px) {
     .ih-id {
       bottom: 6.5rem;
@@ -576,7 +483,6 @@
     visibility: visible;
   }
   html.intro-still .ih-cursor,
-  html.intro-still .ih-rpm,
   html.intro-still .ih-deploy,
   html.intro-still .intro-flash,
   html.intro-still .intro-scan {
@@ -588,16 +494,6 @@
   }
   html.intro-still .ih-dot {
     fill: var(--green);
-  }
-  html.intro-still .ih-stab-label {
-    color: var(--green);
-    animation: none;
-  }
-  html.intro-still .ih-stab-a {
-    display: none;
-  }
-  html.intro-still .ih-stab-b {
-    display: inline;
   }
   @keyframes blink {
     50% { opacity: 0.25; }
